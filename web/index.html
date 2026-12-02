@@ -204,6 +204,33 @@ body[data-view=works] .worksheet .place-digit{background:#fff5e8;border-top-colo
 .divoid-name-form input{width:min(100%,16rem);min-height:44px}
 .divoid-name-form .feedback:empty{display:none}
 .map-companion-actions h2,.burrow-stage h2,.companion-greets .tag{overflow-wrap:anywhere;max-width:100%}
+.divoids-intro{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;overflow:auto;isolation:isolate;background:#173a36;color:#fff8de;text-align:center}
+.divoids-intro[open]{display:grid;place-items:center}
+.divoids-intro::backdrop{background:#173a36}
+.intro-world{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,#668b57 0,transparent 53%),linear-gradient(167deg,#192f44,#326656 57%,#779b6c)}
+.intro-world::before,.intro-world::after{content:"";position:absolute;bottom:-35%;height:61%;width:120%;border-radius:50%;background:#284c43;left:-42%;transform:rotate(7deg)}
+.intro-world::after{bottom:-44%;height:64%;left:20%;transform:rotate(-11deg);background:#1d443e}
+.intro-world i{position:absolute;display:block;width:clamp(62px,14vw,190px);aspect-ratio:1;border-radius:50%;right:9%;top:14%;background:radial-gradient(circle at 34% 28%,#ffedb6,#b8cd9a 68%,#7d9b86);box-shadow:0 0 50px #e1ed9755}
+.intro-world i+i{width:clamp(26px,6vw,76px);right:auto;left:15%;top:29%;background:radial-gradient(circle at 32% 26%,#f5e0f5,#ab9fc1 72%,#7b738d);box-shadow:0 0 32px #ddd7f355}
+.intro-content{position:relative;display:grid;justify-items:center;width:min(100%,620px);padding:64px 18px 32px}
+.intro-content h1{margin:0;font:500 clamp(3.1rem,11vw,7.25rem)/.98 Fredoka,sans-serif;letter-spacing:-.025em;color:#fff2d4;text-shadow:0 6px 1px #204640,0 12px 34px #172e34aa}
+.intro-logo{width:clamp(128px,min(31vh,43vw),275px);margin:5px 0 0;filter:drop-shadow(0 9px 16px #1d423978)}
+.intro-logo svg{width:100%;display:block}
+.intro-division{transform-box:fill-box;transform-origin:center}
+.intro-actions{display:grid;justify-items:center;gap:9px}
+.intro-actions p{margin:0 0 4px;color:#fff5dd;font-weight:700}
+.intro-actions .primary{min-height:48px;padding:10px 22px;background:#f8cf91;color:#473422;box-shadow:0 4px 0 #bb8e52}
+.intro-skip{position:absolute;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:1}
+.intro-skip button,#intro-replay{min-height:44px;border:1px solid #d9e8c8a6;background:#173a36;color:#fff5dd;padding:7px 13px;border-radius:18px}
+.intro-playing h1{animation:divoids-title-in .52s ease-out both}
+.intro-playing .intro-logo{animation:divoids-logo-in .65s cubic-bezier(.22,1,.4,1.12) .35s both}
+.intro-playing .intro-division{animation:divoids-division-in .46s cubic-bezier(.2,.9,.4,1.23) .96s both}
+.intro-playing .intro-actions{animation:divoids-title-in .42s ease-out 1.16s both}
+.divoids-intro:focus-within .intro-actions:has(button:focus-visible){animation-name:none}
+@keyframes divoids-title-in{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes divoids-logo-in{from{opacity:0;transform:translateY(22px) scale(.83)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes divoids-division-in{from{opacity:0;transform:rotate(-16deg) scale(.28)}to{opacity:1;transform:rotate(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.intro-playing h1,.intro-playing .intro-logo,.intro-playing .intro-division,.intro-playing .intro-actions{animation:none}}
 .coach-bubble{min-width:0;padding:8px 10px;border:1px solid #c6c8b9;border-radius:12px;background:#fcfaf0;line-height:1.25}
 .coach-bubble strong{overflow-wrap:anywhere}
 .question>.coach-bubble,.run-summary>.coach-bubble{margin-bottom:10px}
@@ -377,7 +404,7 @@ body:has([data-care-drag=bottle].care-being-dragged) .pet-mouth-target{opacity:.
 @media(max-width:520px){.written-scene .trail-art{display:none}.worksheet{padding:10px}.digit-tray{grid-template-columns:repeat(5,minmax(0,1fr))}.bin .holder-scene .pieces i{width:9px;height:12px}.bin.nest .holder-scene .pieces i{width:10px;height:14px}.method-picker .choice{min-height:39px;padding:6px 9px;font-size:.83rem}}
 </style>
 </head>
-<body>
+<body data-build="testflight">
 <header class="top">
   <a class="brand" href="#map"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPgogIDx0aXRsZSBpZD0idGl0bGUiPkRpdm9pZHMg4oCUIGEgdGhyZWUtZXllZCBjb3JhbCBEaXZvaWQgd2l0aCB0aGUgZGl2aXNpb24gc3ltYm9sPC90aXRsZT4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0ic2tpbiIgY3g9IjM3JSIgY3k9IjIzJSIgcj0iODIlIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZDliYiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii42MiIgc3RvcC1jb2xvcj0iI2VmOWI3OCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjYTcwNjgiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBldGFscyIgeDE9IjAiIHkxPSIwIiB4Mj0iLjgiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2Y2YmI5OSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkOTgzNzgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImV5ZXMiIGN4PSI0MCUiIGN5PSIyNyUiIHI9IjczJSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM5NmJlYTciLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNTA4Nzc0Ii8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8ZWxsaXBzZSBjeD0iODgiIGN5PSIxNjQiIHJ4PSI2MiIgcnk9IjciIGZpbGw9IiM0MjJmNTEiIG9wYWNpdHk9Ii4xNCIvPgogIDxwYXRoIGQ9Ik00OCA3N0MyOCA3MyAxMiA1NCAxNSAzNUMzNCAzNCA1NiA0OSA2NCA2OG01MiAwYzgtMTkgMzAtMzQgNDktMzMgMyAxOS0xMyAzOC0zMyA0MiIgZmlsbD0idXJsKCNwZXRhbHMpIi8+CiAgPHBhdGggZD0iTTQ4IDcwQzMzIDY0IDIzIDUyIDI0IDQzYzExIDMgMjQgMTIgMzEgMjVtNzcgMmMxNS02IDI1LTE4IDI0LTI3LTExIDMtMjQgMTItMzEgMjUiIGZpbGw9IiNmZmQzYWQiIG9wYWNpdHk9Ii43MiIvPgogIDxlbGxpcHNlIGN4PSIyNSIgY3k9IjExNiIgcng9IjEyIiByeT0iMjEiIHRyYW5zZm9ybT0icm90YXRlKDI2IDI1IDExNikiIGZpbGw9InVybCgjc2tpbikiLz4KICA8ZWxsaXBzZSBjeD0iMTUzIiBjeT0iMTE2IiByeD0iMTIiIHJ5PSIyMSIgdHJhbnNmb3JtPSJyb3RhdGUoLTI2IDE1MyAxMTYpIiBmaWxsPSJ1cmwoI3NraW4pIi8+CiAgPHBhdGggZD0iTTI4IDk2YzAtMzggMjktNjYgNjItNjZzNjIgMjggNjIgNjZjMCAzNy0yNCA2MS02MiA2MVMyOCAxMzMgMjggOTZaIiBmaWxsPSJ1cmwoI3NraW4pIi8+CiAgPGVsbGlwc2UgY3g9IjYwIiBjeT0iMTUzIiByeD0iMTkiIHJ5PSIxMiIgZmlsbD0idXJsKCNwZXRhbHMpIi8+CiAgPGVsbGlwc2UgY3g9IjExNCIgY3k9IjE1MyIgcng9IjE5IiByeT0iMTIiIGZpbGw9InVybCgjcGV0YWxzKSIvPgogIDxnIGZpbGw9IiNmZmY2ZWUiPgogICAgPGVsbGlwc2UgY3g9IjU2IiBjeT0iODkiIHJ4PSIxNiIgcnk9IjIyIi8+CiAgICA8ZWxsaXBzZSBjeD0iOTAiIGN5PSI3NiIgcng9IjE4IiByeT0iMjMiLz4KICAgIDxlbGxpcHNlIGN4PSIxMjQiIGN5PSI4OSIgcng9IjE2IiByeT0iMjIiLz4KICA8L2c+CiAgPGcgZmlsbD0idXJsKCNleWVzKSI+CiAgICA8ZWxsaXBzZSBjeD0iNTciIGN5PSI5MSIgcng9IjEwIiByeT0iMTUiLz4KICAgIDxlbGxpcHNlIGN4PSI5MCIgY3k9Ijc4IiByeD0iMTEiIHJ5PSIxNiIvPgogICAgPGVsbGlwc2UgY3g9IjEyMyIgY3k9IjkxIiByeD0iMTAiIHJ5PSIxNSIvPgogIDwvZz4KICA8ZyBmaWxsPSIjM2UzNDQ3Ij4KICAgIDxlbGxpcHNlIGN4PSI1OCIgY3k9IjkxIiByeD0iNiIgcnk9IjEwLjUiLz4KICAgIDxlbGxpcHNlIGN4PSI5MCIgY3k9Ijc4IiByeD0iNi41IiByeT0iMTEiLz4KICAgIDxlbGxpcHNlIGN4PSIxMjIiIGN5PSI5MSIgcng9IjYiIHJ5PSIxMC41Ii8+CiAgPC9nPgogIDxwYXRoIGQ9Ik03OSAxMjFROTAgMTMyIDEwMSAxMjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzYyM2E0YSIgc3Ryb2tlLXdpZHRoPSI0LjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjE0NCIgY3k9IjE0MiIgcj0iMjYiIGZpbGw9IiNhZmQzYjQiIHN0cm9rZT0iI2RjZWJkNSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTEzMiAxNDJoMjQiIHN0cm9rZT0iIzJlNTE0NyIgc3Ryb2tlLXdpZHRoPSI1LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjE0NCIgY3k9IjEzMiIgcj0iMy41IiBmaWxsPSIjMmU1MTQ3Ii8+CiAgPGNpcmNsZSBjeD0iMTQ0IiBjeT0iMTUyIiByPSIzLjUiIGZpbGw9IiMyZTUxNDciLz4KPC9zdmc+Cg==" width="54" height="54" alt=""><span class="wordmark">divoids<small>Division on Planet Moz</small></span></a>
   <nav aria-label="Explore"><a href="#map">Planet Moz</a><a href="#burrow">Your Divoid</a><a href="#run">Cave Run</a><a href="#grove">Moon Den</a><a href="#pets">Pets</a></nav>
@@ -386,6 +413,116 @@ body:has([data-care-drag=bottle].care-being-dragged) .pet-mouth-target{opacity:.
 <div class="review-notice" role="status"><a href="#grownups">App Review mode</a></div>
 <main id="app"></main>
 <footer><span>Divoids · TestFlight</span><span>Progress is saved on this device.</span><a href="#grownups">Grown-ups</a></footer>
+<dialog class="divoids-intro" id="divoids-intro" aria-labelledby="divoids-intro-title">
+  <div class="intro-world" aria-hidden="true"><i></i><i></i></div>
+  <form method="dialog" class="intro-skip"><button type="submit">Skip intro</button></form>
+  <div class="intro-content">
+    <h1 id="divoids-intro-title">Divoids</h1>
+    <div class="intro-logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-labelledby="title">
+  <title id="title">Divoids — a three-eyed coral Divoid with the division symbol</title>
+  <defs>
+    <radialGradient id="skin" cx="37%" cy="23%" r="82%">
+      <stop stop-color="#ffd9bb"/>
+      <stop offset=".62" stop-color="#ef9b78"/>
+      <stop offset="1" stop-color="#ca7068"/>
+    </radialGradient>
+    <linearGradient id="petals" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#f6bb99"/>
+      <stop offset="1" stop-color="#d98378"/>
+    </linearGradient>
+    <radialGradient id="eyes" cx="40%" cy="27%" r="73%">
+      <stop stop-color="#96bea7"/>
+      <stop offset="1" stop-color="#508774"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="88" cy="164" rx="62" ry="7" fill="#422f51" opacity=".14"/>
+  <path d="M48 77C28 73 12 54 15 35C34 34 56 49 64 68m52 0c8-19 30-34 49-33 3 19-13 38-33 42" fill="url(#petals)"/>
+  <path d="M48 70C33 64 23 52 24 43c11 3 24 12 31 25m77 2c15-6 25-18 24-27-11 3-24 12-31 25" fill="#ffd3ad" opacity=".72"/>
+  <ellipse cx="25" cy="116" rx="12" ry="21" transform="rotate(26 25 116)" fill="url(#skin)"/>
+  <ellipse cx="153" cy="116" rx="12" ry="21" transform="rotate(-26 153 116)" fill="url(#skin)"/>
+  <path d="M28 96c0-38 29-66 62-66s62 28 62 66c0 37-24 61-62 61S28 133 28 96Z" fill="url(#skin)"/>
+  <ellipse cx="60" cy="153" rx="19" ry="12" fill="url(#petals)"/>
+  <ellipse cx="114" cy="153" rx="19" ry="12" fill="url(#petals)"/>
+  <g fill="#fff6ee">
+    <ellipse cx="56" cy="89" rx="16" ry="22"/>
+    <ellipse cx="90" cy="76" rx="18" ry="23"/>
+    <ellipse cx="124" cy="89" rx="16" ry="22"/>
+  </g>
+  <g fill="url(#eyes)">
+    <ellipse cx="57" cy="91" rx="10" ry="15"/>
+    <ellipse cx="90" cy="78" rx="11" ry="16"/>
+    <ellipse cx="123" cy="91" rx="10" ry="15"/>
+  </g>
+  <g fill="#3e3447">
+    <ellipse cx="58" cy="91" rx="6" ry="10.5"/>
+    <ellipse cx="90" cy="78" rx="6.5" ry="11"/>
+    <ellipse cx="122" cy="91" rx="6" ry="10.5"/>
+  </g>
+  <path d="M79 121Q90 132 101 121" fill="none" stroke="#623a4a" stroke-width="4.8" stroke-linecap="round"/>
+  <g class="intro-division"><circle cx="144" cy="142" r="26" fill="#afd3b4" stroke="#dcebd5" stroke-width="3"/>
+  <path d="M132 142h24" stroke="#2e5147" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="144" cy="132" r="3.5" fill="#2e5147"/>
+  <circle cx="144" cy="152" r="3.5" fill="#2e5147"/>
+</g></svg>
+</div>
+    <div class="intro-actions">
+      <p>Division on Planet Moz</p>
+      <form method="dialog"><button class="primary" type="submit" autofocus>Let’s play →</button></form>
+      <button id="intro-replay" type="button">Replay with sound ♫</button>
+    </div>
+  </div>
+</dialog>
+<script>(() => {
+  const intro = document.getElementById('divoids-intro');
+  const preview = new URLSearchParams(location.search).get('intro') === '1';
+  const installed = location.protocol === 'capacitor:' || document.body.dataset.build === 'testflight';
+  if ((!preview && (!installed || location.hash)) || !intro?.showModal) return;
+
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let audio;
+  let sound;
+
+  function playChime() {
+    sound?.stop();
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    audio ||= new Audio();
+    audio.resume().catch(() => {});
+    const gain = audio.createGain();
+    gain.connect(audio.destination);
+    const now = audio.currentTime;
+    const notes = [392, 523.25, 659.25].map((frequency, i) => {
+      const note = audio.createOscillator();
+      const envelope = audio.createGain();
+      const start = now + (reducedMotion.matches ? i * .13 : [.15, .53, 1.03][i]);
+      note.type = 'sine';
+      note.frequency.value = frequency;
+      envelope.gain.setValueAtTime(.001, start);
+      envelope.gain.exponentialRampToValueAtTime(.075, start + .035);
+      envelope.gain.exponentialRampToValueAtTime(.001, start + .27);
+      note.connect(envelope).connect(gain);
+      note.start(start);
+      note.stop(start + .28);
+      return note;
+    });
+    notes.at(-1).onended = () => gain.disconnect();
+    sound = {stop: () => gain.disconnect()};
+  }
+
+  document.getElementById('intro-replay').addEventListener('click', () => {
+    intro.classList.remove('intro-playing');
+    void intro.offsetWidth;
+    intro.classList.add('intro-playing');
+    playChime();
+  });
+  intro.addEventListener('close', () => {
+    sound?.stop();
+    document.querySelector('.top .brand')?.focus({preventScroll:true});
+  });
+  intro.classList.add('intro-playing');
+  intro.showModal();
+})();
+</script>
 <script>'use strict';
 
 const PLACE_NAMES = ['thousands','hundreds','tens','ones'];
@@ -2349,7 +2486,7 @@ const trails = {
   garden:{ name:'Glow Garden', skill:'Share equally', desc:'Give every planter the same number of seeds.', colour:'#bcce79', icon:'✦' },
   hatch:{ name:'Hatchery Helper', skill:'Make equal groups', desc:'Fill nests and find out how many you need.', colour:'#ebb98c', icon:'●' },
   echo:{ name:'Crystal Caves', skill:'Link multiplication and division', desc:'Read crystal rows in three different ways.', colour:'#b9c5e9', icon:'◆' },
-  ferry:{ name:'Tidepool Ferry', skill:'Make sense of remainders', desc:'Pack eggs, ferry Divoids and share mooncakes.', colour:'#8dd8c6', icon:'≈' },
+  ferry:{ name:'Tidepool Ferry', skill:'Make sense of remainders', desc:'Send full boxes of eggs across the water and count what stays ashore.', colour:'#8dd8c6', icon:'≈' },
   works:{ name:'Moonberry Mill', skill:'Short division', desc:'Pack moonberries into baskets or try the written method.', colour:'#cf99bd', icon:'●' },
   busstop:{ name:'Bus Stop', skill:'Group dots to divide', desc:'Circle equal groups and carry the leftovers to the next digit.', colour:'#efaa81', icon:'÷' },
   longdivision:{ name:'Long Division', skill:'Divide by a two-digit number', desc:'Divide, multiply, subtract and bring down the next digit.', colour:'#a1c6d8', icon:'÷' },
@@ -2546,17 +2683,15 @@ function makeProblem(id,layer,serial){
       break;
     }
     case 'ferry':{
-      const variant=serial%3, divisor=layer===1?pick([4,5,8,10]):4;
-      const quotient=serial<3?4:rand(2,8), remainder=serial<3?1:rand(1,divisor-1);
-      total=divisor*quotient+remainder;
-      const base=quotient+' r '+remainder, asFraction=String(quotient)+' '+remainder+'/'+divisor;
-      const stories=[
-        ['Pack '+total+' glow eggs into boxes of '+divisor+'. How many full boxes can you send, and how many eggs are left?',base,'Enter boxes r leftover', 'Only full boxes can be sent. The leftover eggs stay behind.'],
-        ['Get '+total+' Divoids across the river. The ferry holds '+divisor+' per trip. How many trips will take everyone across?',String(quotient+1),'Enter the number of trips','The last '+remainder+' still need a trip. Add one trip after loading the full ferries.'],
-        ['Share '+total+' mooncakes equally among '+divisor+' Divoids. How much does each get?',asFraction,'Enter a mixed number or exact decimal','Share the leftover '+remainder+' mooncake'+(remainder===1?'':'s')+' equally too. Each Divoid gets '+remainder+'/'+divisor+' more.']
-      ];
-      const [text,answer,label,note]=stories[variant];
-      q={...q,total,group:divisor,size:quotient,answer,text,label,hint:divisor+' × '+quotient+' = '+(total-remainder)+', with '+remainder+' left. '+note,equation:divide(total,divisor),kind:variant===2?'fraction':variant===0?'remainder':'integer',exact:total/divisor,action:layer===0?'ferry':null,variant,remainder};
+      const examples=[[17,4],[14,3],[22,5],[26,6],[19,4]];
+      const [eggs,divisor]=(layer===0&&examples[serial])||[0,layer===1?pick([4,5,8,10]):rand(3,6)];
+      total=eggs||divisor*rand(2,6)+rand(1,divisor-1);
+      const boxes=Math.floor(total/divisor), left=total%divisor;
+      q={...q,total,group:divisor,size:boxes,answer:boxes+' r '+left,
+        text:'Pack '+total+' glow eggs into boxes of '+divisor+'. How many full boxes can you send, and how many eggs are left?',
+        label:'Full boxes r leftover eggs',
+        hint:divisor+' × '+boxes+' = '+(total-left)+', with '+left+' left. The leftover eggs stay ashore.',
+        equation:divide(total,divisor),kind:'remainder',action:layer===0?'ferry':null};
       break;
     }
     case 'works':
@@ -2582,18 +2717,12 @@ function fresh(types,layer,serial,previous){
   return q;
 }
 function isCorrect(input,q){
-  const value=input.trim().toLowerCase().replace(',', '.');
+  const value=input.trim().toLowerCase();
   if(q.kind==='remainder'){
     const a=value.match(/^(\d+)\s*(?:(?:r(?:emainder)?|\s)\s*(\d+))?$/);
     const b=q.answer.split(' r ').map(Number);
     return !!a&&Number(a[1])===b[0]&&Number(a[2]||0)===b[1];
   }
-  if(q.kind==='fraction'){
-    const f=value.match(/^(?:(\d+)\s+)?(\d+)\s*\/\s*([1-9]\d*)$/);
-    if(f) return ((Number(f[1]||0)*Number(f[3])+Number(f[2]))*q.group)===q.total*Number(f[3]);
-    return /^\d+(\.\d+)?$/.test(value)&&Math.abs(Number(value)-q.exact)<1e-9;
-  }
-  if(q.kind==='decimal') return /^\d+(\.\d+)?$/.test(value)&&Math.abs(Number(value)-q.exact)<1e-9;
   return /^\d+$/.test(value)&&Number(value)===Number(q.answer);
 }
 function startProblem(id,layer,types,serial,previous,round,digitCount=2){
@@ -2657,9 +2786,6 @@ function holderArt(planter){
   if(planter)return '<svg viewBox="0 0 100 64" aria-hidden="true"><ellipse cx="50" cy="49" rx="35" ry="8" fill="#62513b" opacity=".15"/><path d="M17 30h66L74 55H26Z" fill="#bb7859"/><path d="M22 37h56l-3 8H25Z" fill="#e2a680"/><ellipse cx="50" cy="30" rx="35" ry="11" fill="#e7a781"/><ellipse cx="50" cy="30" rx="29" ry="7" fill="#775448"/><path d="M15 33q33 10 70 0l-3 7q-31 9-64 0Z" fill="#ce8d68"/></svg>';
   return '<svg viewBox="0 0 100 64" aria-hidden="true"><ellipse cx="51" cy="50" rx="38" ry="8" fill="#62513b" opacity=".15"/><path d="M9 33c5 18 19 22 41 23 21 0 36-7 41-23" fill="#b37d54"/><ellipse cx="50" cy="33" rx="42" ry="15" fill="#d3a872"/><ellipse cx="50" cy="33" rx="33" ry="9" fill="#745743"/><path d="M14 37c24 14 50 14 72-1M17 42q26 13 62 0M23 48q25 10 52-2M15 25q15-10 29-9m11 0q18 1 29 11M14 38 4 44m79-9 13 4M24 43l-7 8m48-6 12 7" stroke="#efd0a0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M9 35q27 16 60 9m-36 6q30 5 50-11" stroke="#966344" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 }
-function riverArt(moving){
-  return '<svg class="river-crossing" viewBox="0 0 320 77" aria-hidden="true"><path d="M0 0h320v77H0z" fill="#9fcbd1"/><path d="M0 0h66L48 77H0ZM250 0h70v77h-56Z" fill="#9bb88c"/><path d="M65 25h175m-174 25h175" stroke="#d5e7e6" stroke-dasharray="20 12" stroke-linecap="round" stroke-width="3"/><g class="'+(moving?'boat-crossing':'')+'"><path d="M37 49h55L81 61H48Z" fill="#955d46"/><path d="M62 48V12l25 31Z" fill="#fee4b5"/><path d="M62 12v37" stroke="#775448" stroke-width="3"/></g></svg>';
-}
 function cargoCrate(x,y,eggCount,loading){
   const columns=Math.ceil(eggCount/2);
   const spacing=21/columns;
@@ -2710,7 +2836,7 @@ function ferryCargo(q){
 }
 function sailCargo(){
   const active=game,q=active.q;
-  if(q.action!=='ferry'||q.variant!==0||active.steps!==q.size||active.cargoTrip)return;
+  if(q.action!=='ferry'||active.steps!==q.size||active.cargoTrip)return;
   active.cargoTrip='sailing';chime([330,440]);render(true);
   setTimeout(()=>{
     if(game!==active||game.q!==q)return;
@@ -2781,21 +2907,7 @@ function activity(q){
     const groups=game.steps%2?q.size:q.group, per=game.steps%2?q.group:q.size;
     return '<div class="array-model"><div class="actions"><button class="quiet" id="flip-array">Turn the array ↻</button><strong>'+groups+' rows of '+per+'</strong></div><div class="'+(game.animate==='array'?'array-turned':'')+'">'+Array.from({length:groups},(_,i)=>'<div class="array-row"><span>'+String(i+1)+'</span>'+pieces('crystal',per)+'</div>').join('')+'</div></div>'+modelTip('The number of crystals stays the same when the rows and columns swap.');
   }
-  if(q.action==='ferry'){
-    if(q.variant===0)return ferryCargo(q);
-    const max=q.size+(q.variant===1?1:0);
-    const waiting=Math.max(0,q.total-game.steps*q.group);
-    const token=['egg','person','cake'][q.variant];
-    const units=['boxes','trips','rounds'][q.variant];
-    const action=['Pack a box','Send the ferry','Share a round'][q.variant];
-    const groups=Array.from({length:game.steps},(_,i)=>{
-      const n=Math.min(q.group,q.total-i*q.group);
-      return '<div class="delivered"><span>'+['Box','Trip','Round'][q.variant]+' '+(i+1)+'</span>'+pieces(token,n)+'</div>';
-    }).join('');
-    return '<div class="ferry-model">'+(q.variant===1?riverArt(game.animate==='ferry'):'')+'<div class="supply"><div><strong>'+game.steps+' '+units+' · '+waiting+' waiting</strong>'+pieces(token,waiting)+'</div></div><div class="actions"><button class="quiet" id="ferry-step" '+(game.steps>=max?'disabled':'')+'>'+action+' →</button></div><div class="delivered-grid">'+groups+'</div></div>'+
-      (q.variant===2&&waiting===1&&game.steps===max?'<div class="cake-model"><div class="cake-cut" role="img" aria-label="One mooncake divided into four equal quarters"></div><p>One mooncake is left. Cut it into four equal pieces and give one piece to each Divoid.</p></div>':'')+
-      (q.variant===1&&game.steps===max?modelTip('Everyone made it across. Look at the last trip.'):'');
-  }
+  if(q.action==='ferry')return ferryCargo(q);
   if(q.sheet)return worksheetMarkup(q.sheet,game.animate==='bus-circle');
   if(q.pad)return drawingPadMarkup(q,game.drawing,game.ink);
   return '<div class="trail-note"><span aria-hidden="true">'+trails[q.id].icon+'</span><p>Try this one on your own.'+(game.id==='run'?'':' A clue is there if you need it.')+'</p></div>';
@@ -3066,7 +3178,7 @@ document.addEventListener('click',event=>{
   if(target.id==='sail-cargo'){sailCargo();return;}
   if(target.id==='ferry-step'){
     game.steps++;game.animate='ferry';chime();render(true);
-    (el('ferry-step')?.disabled?null:el('ferry-step')||el('sail-cargo'))?.focus({preventScroll:true});
+    (el('ferry-step')||el('sail-cargo'))?.focus({preventScroll:true});
     document.querySelector('.delivered:last-child')?.classList.add('just-delivered');return;
   }
   if(target.id==='undo-bins'){game.bins=[];game.usedPieces.clear();render(true);return;}
@@ -3088,8 +3200,6 @@ function practiceCue(q){
       return 'Fill one nest with '+q.size+' eggs, then move on to the next.';
     case 'echo':return 'Think of the times table. What can you multiply by '+(q.total/Number(q.answer))+' to make '+q.total+'?';
     case 'ferry':
-      if(q.variant===1)return 'A partly full ferry still counts as a trip.';
-      if(q.variant===2)return 'Share the whole mooncakes first. Then share what’s left.';
       if(game.cargoTrip==='sailing')return 'Watch what stays on shore as the ferry leaves.';
       if(game.cargoTrip==='gone')return 'Count the full boxes first. The eggs on shore are your remainder.';
       return game.steps===q.size?'Ready to sail! Tap Send the ferry to see what’s left.':'Fill each box with '+q.group+' eggs. Only full boxes go on the ferry.';
@@ -3116,8 +3226,6 @@ function answerClue(q){
     case 'hatch':return 'Count the nests you filled. The eggs in one nest tell you the group size.';
     case 'echo':return 'Try counting in '+(q.total/Number(q.answer))+'s until you reach '+q.total+'. How many jumps did you make?';
     case 'ferry':
-      if(q.variant===1)return 'Count one trip for every full ferry. If anyone is left on shore, add one more trip.';
-      if(q.variant===2)return 'Count the whole mooncakes each Divoid gets. If one is left, split it into equal pieces.';
       return 'Write the number of full boxes, then r, then the number of eggs left on land.';
     default:return q.hint;
   }
@@ -3150,7 +3258,7 @@ function gameView(id){
   const nextButton=spotComplete?(game.petEarned&&petInvitations()?'<a class="primary" href="#pets">Meet your pet →</a><a class="quiet" href="#map">Back to Planet Moz</a>':'<a class="primary" href="#map">Back to Planet Moz →</a>')+'<button type="button" class="quiet" id="next">Extra practice</button>':'<button type="button" class="primary" id="next">Next challenge →</button>';
   const answer=()=>{
     if(q.sheet)return written+'<div class="actions">'+(game.done?nextButton:'<button class="quiet" id="skip">Try a different calculation →</button>')+'</div>';
-    const mode=q.kind==='remainder'||q.kind==='fraction'?'text':q.kind==='decimal'?'decimal':'numeric';
+    const mode=q.kind==='remainder'?'text':'numeric';
     const controls=game.motion?'<span class="cave-status" role="status">'+(game.motion==='jump'?'Jumping to the next ledge…':'The Divoid is tumbling…')+'</span>':game.done?nextButton:'<button class="primary" type="submit">'+(running?'Make the jump →':'Check answer')+'</button>'+(running?'':'<button class="quiet" type="button" id="hint">Show a clue</button><button class="quiet" type="button" id="skip">Skip</button>');
     return '<form id="answer-form" class="panel-answer"><div class="answer-row"><label for="answer"><span class="answer-label">'+(q.label||'My answer')+'</span><input id="answer" type="text" inputmode="'+mode+'" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="22" '+(game.done?'disabled':'')+'></label></div><div class="actions">'+controls+'</div></form>';
   };

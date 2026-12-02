@@ -14,7 +14,7 @@ assert.deepEqual(lock.packages[''].devDependencies, pkg.devDependencies);
 assert.equal(config.appName, 'Divoids');
 
 const html = read('web/index.html').toString();
-for (const marker of ['Divoids · TestFlight', 'Planet Moz', 'divoid-coach-line', 'lifetimeSpotFinishes', 'Moonberry Catch']) {
+for (const marker of ['Divoids · TestFlight', 'data-build="testflight"', 'divoids-intro-title', 'intro-division', 'Planet Moz', 'divoid-coach-line', 'lifetimeSpotFinishes', 'Moonberry Catch']) {
   assert.ok(html.includes(marker), 'Missing app content: ' + marker);
 }
 assert.doesNotMatch(html, /<script[^>]+\bsrc=/i, 'Scripts must be bundled for offline play');
