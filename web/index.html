@@ -2636,7 +2636,10 @@ function wardrobeMarkup(){
   return '<section class="divoid-wardrobe"><h3>Wardrobe</h3><p>Complete spots to earn more gear. Finish six in a day to work towards rare styles.</p><p class="wardrobe-progress">'+finishes+' '+(finishes===1?'spot':'spots')+' finished · '+state.nurseryDays+' '+(state.nurseryDays===1?'day':'days')+' with six spots</p>'+groups+'</section>';
 }
 function growns(){
-  return '<div class="subtop"><a href="#map">← Planet Moz</a></div><section class="panel"><h1>Grown-ups</h1><p>This playtest saves progress and choices in this browser. It has no sign-in, ads or analytics. Clearing browser data removes progress.</p><p>Get five different questions right to complete a practice spot. The checklist resets each morning, and earned rewards stay unlocked.</p><p>Today: '+completedToday()+' of '+Object.keys(trails).length+' spots complete. Cave Run best: '+state.best+'.</p>'+learnoidsSection()+reviewSection()+'</section>';
+  return '<div class="subtop"><a href="#map">← Planet Moz</a></div><section class="panel"><h1>Grown-ups</h1><p>Get five different questions right to complete a practice spot. The checklist resets each morning, and earned rewards stay unlocked.</p><p>Today: '+completedToday()+' of '+Object.keys(trails).length+' spots complete. Cave Run best: '+state.best+'.</p><p><a href="#privacy">Privacy policy</a></p>'+learnoidsSection()+reviewSection()+'</section>';
+}
+function privacyPage(){
+  return '<div class="subtop"><a href="#grownups">← Grown-ups</a></div><section class="panel" id="divoids-privacy"><h1>Privacy policy</h1><p>Divoids works offline and uses no accounts, ads, analytics or tracking. It keeps your chosen Divoid name, learning progress, game scores, rewards and settings on this device to pick up where you left off. Learnoids receives none of this information.</p><p>The iPhone and iPad app’s local data can be removed by deleting the app. In the web playtest, clear the site data in your browser.</p><p>The optional Learnoids website opens separately, after a parent check. The app sends no name, progress or scores with that link.</p><p>Divoids is made by Mark Atkin. Grown-ups can contact support@bluffle.co.uk about privacy or support. We use what you send to handle your enquiry. Please avoid sending children’s identifying details.</p></section>';
 }
 function learnoidsSection(){
   learnoidsGate??={root:rand(13,19),passed:false};
@@ -2990,7 +2993,7 @@ function moveThroughCave(correct){
 function route(){
   const id=location.hash.slice(1).split('/')[0];
   if(id==='rescue')return 'busstop';
-  return ['burrow','run','grownups','grove','pets'].includes(id)||Object.hasOwn(trails,id)?id:'map';
+  return ['burrow','run','grownups','grove','pets','privacy'].includes(id)||Object.hasOwn(trails,id)?id:'map';
 }
 function setAppSound(enabled){
   state.sound=enabled;
@@ -3028,7 +3031,7 @@ function render(keepScroll=false){
   const previousCoach=keepScroll?el('divoid-coach-line'):null;
   previousCoach?.remove();
   previous?.remove();
-  el('app').innerHTML=id==='map'?map():id==='burrow'?burrow():id==='grownups'?growns():id==='grove'?arcadePage():id==='pets'?nurseryPage():gameView(id);
+  el('app').innerHTML=id==='map'?map():id==='burrow'?burrow():id==='grownups'?growns():id==='grove'?arcadePage():id==='pets'?nurseryPage():id==='privacy'?privacyPage():gameView(id);
   if(tableOpen&&el('table-reference'))el('table-reference').open=true;
   for(const slot of openWardrobe){
     const group=document.querySelector('[data-wardrobe="'+slot+'"]');
