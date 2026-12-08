@@ -412,7 +412,7 @@ body:has([data-care-drag=bottle].care-being-dragged) .pet-mouth-target{opacity:.
 </header>
 <div class="review-notice" role="status"><a href="#grownups">App Review mode</a></div>
 <main id="app"></main>
-<footer><span>Divoids · TestFlight</span><span>Progress is saved on this device.</span><a href="#grownups">Grown-ups</a></footer>
+<footer><span>Divoids</span><span>Progress is saved on this device.</span><a href="#grownups">Grown-ups</a></footer>
 <dialog class="divoids-intro" id="divoids-intro" aria-labelledby="divoids-intro-title">
   <div class="intro-world" aria-hidden="true"><i></i><i></i></div>
   <form method="dialog" class="intro-skip"><button type="submit">Skip intro</button></form>
@@ -2639,7 +2639,7 @@ function growns(){
   return '<div class="subtop"><a href="#map">← Planet Moz</a></div><section class="panel"><h1>Grown-ups</h1><p>Get five different questions right to complete a practice spot. The checklist resets each morning, and earned rewards stay unlocked.</p><p>Today: '+completedToday()+' of '+Object.keys(trails).length+' spots complete. Cave Run best: '+state.best+'.</p><p><a href="#privacy">Privacy policy</a></p>'+learnoidsSection()+reviewSection()+'</section>';
 }
 function privacyPage(){
-  return '<div class="subtop"><a href="#grownups">← Grown-ups</a></div><section class="panel" id="divoids-privacy"><h1>Privacy policy</h1><p>Divoids works offline and uses no accounts, ads, analytics or tracking. It keeps your chosen Divoid name, learning progress, game scores, rewards and settings on this device to pick up where you left off. Learnoids receives none of this information.</p><p>The iPhone and iPad app’s local data can be removed by deleting the app. In the web playtest, clear the site data in your browser.</p><p>The optional Learnoids website opens separately, after a parent check. The app sends no name, progress or scores with that link.</p><p>Divoids is made by Mark Atkin. Grown-ups can contact support@bluffle.co.uk about privacy or support. We use what you send to handle your enquiry. Please avoid sending children’s identifying details.</p></section>';
+  return '<div class="subtop"><a href="#grownups">← Grown-ups</a></div><section class="panel" id="divoids-privacy"><h1>Privacy policy</h1><p>Divoids works offline and uses no accounts, ads, analytics or tracking. It keeps your chosen Divoid name, learning progress, game scores, rewards and settings on this device to pick up where you left off. Learnoids receives none of this information.</p><p>The iPhone and iPad app’s local data can be removed by deleting the app. If you use Divoids in a browser, clear the site data in your browser.</p><p>The optional Learnoids website opens separately, after a parent check. The app sends no name, progress or scores with that link.</p><p>Divoids is made by Mark Atkin. Grown-ups can contact support@bluffle.co.uk about privacy or support. We use what you send to handle your enquiry. Please avoid sending children’s identifying details.</p></section>';
 }
 function learnoidsSection(){
   learnoidsGate??={root:rand(13,19),passed:false};
